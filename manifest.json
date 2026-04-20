@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Visible Text Replacer",
+  "version": "1.0.0",
+  "description": "Replace visible page text with a user-defined string pair, including dynamically loaded content.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Visible Text Replacer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

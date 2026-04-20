@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visible Text Replacer</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <h1>Visible Text Replacer</h1>
+      <form id="settings-form">
+        <label class="field" for="find-text">
+          <span>Replace this</span>
+          <input id="find-text" name="findText" type="text" placeholder="Old text" autocomplete="off">
+        </label>
+
+        <label class="field" for="replace-text">
+          <span>With this</span>
+          <input id="replace-text" name="replaceText" type="text" placeholder="New text" autocomplete="off">
+        </label>
+
+        <label class="toggle" for="is-enabled">
+          <input id="is-enabled" name="isEnabled" type="checkbox">
+          <span>Enable replacement on pages</span>
+        </label>
+
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button id="clear-button" type="button" class="secondary">Clear</button>
+        </div>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+      <p class="hint">Matching ignores uppercase and lowercase. Only visible text nodes are changed, and links keep the same URLs.</p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
